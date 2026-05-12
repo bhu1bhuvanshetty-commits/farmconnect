@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}Contact Us{% endblock %}
+
+{% block content %}
+<div class="container" style="display: flex; gap: 4rem; align-items: center; min-height: 70vh;">
+    
+    <div style="flex: 1;" class="fade-in">
+        <h2 style="font-size: 3rem; margin-bottom: 1rem;">Get in Touch</h2>
+        <p style="font-size: 1.1rem; color: #555; margin-bottom: 2rem;">Have questions about the platform? Need support? We're here to help you connect better.</p>
+        
+        <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <div style="width: 50px; height: 50px; border-radius: 50%; background: #e8f5e9; display: flex; justify-content: center; align-items: center; color: var(--primary-color); font-size: 1.5rem;">
+                    <i class="fa-solid fa-envelope"></i>
+                </div>
+                <div>
+                    <h4 style="margin: 0;">Email Us</h4>
+                    <p style="margin: 0; color: #666;">support@farmconnect.com</p>
+                </div>
+            </div>
+            
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <div style="width: 50px; height: 50px; border-radius: 50%; background: #e8f5e9; display: flex; justify-content: center; align-items: center; color: var(--primary-color); font-size: 1.5rem;">
+                    <i class="fa-solid fa-phone"></i>
+                </div>
+                <div>
+                    <h4 style="margin: 0;">Call Us</h4>
+                    <p style="margin: 0; color: #666;">+1 (555) 123-4567</p>
+                </div>
+            </div>
+            
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <div style="width: 50px; height: 50px; border-radius: 50%; background: #e8f5e9; display: flex; justify-content: center; align-items: center; color: var(--primary-color); font-size: 1.5rem;">
+                    <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <div>
+                    <h4 style="margin: 0;">Headquarters</h4>
+                    <p style="margin: 0; color: #666;">123 Agri-Tech Blvd, Silicon Valley, CA</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div style="flex: 1;" class="fade-in">
+        <div class="glass-panel">
+            <h3 style="margin-bottom: 1.5rem;">Send a Message</h3>
+            <form method="POST" action="{{ url_for('main.contact') }}">
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" name="name" class="form-control" required placeholder="John Doe">
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" class="form-control" required placeholder="you@example.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" class="form-control" rows="5" required placeholder="How can we help you?"></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    <i class="fa-solid fa-paper-plane"></i> Send Message
+                </button>
+            </form>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

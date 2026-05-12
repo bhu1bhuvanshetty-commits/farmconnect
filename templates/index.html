@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+{% block body_class %}gradient-bg{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-content fade-in" style="animation-delay: 0.1s;">
+        <span class="hero-tag"><i class="fa-solid fa-bolt"></i> The Future of Agriculture</span>
+        <h1>Direct from Farm to <span>Your Table</span></h1>
+        <p>A smart, AI-powered marketplace connecting farmers directly with buyers. Cut out the middlemen, ensure fair prices, and support sustainable, transparent agriculture.</p>
+        <div style="display: flex; gap: 1.5rem; margin-top: 2rem;">
+            <a href="{{ url_for('auth.signup') }}" class="btn btn-primary btn-lg" style="padding: 1rem 2.5rem; font-size: 1.1rem;">
+                Get Started <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            <a href="{{ url_for('buyer.dashboard') }}" class="btn btn-outline btn-lg" style="padding: 1rem 2.5rem; font-size: 1.1rem; background: rgba(255,255,255,0.5);">
+                Explore Market
+            </a>
+        </div>
+    </div>
+    <div class="hero-image fade-in" style="animation-delay: 0.3s;">
+        <div class="hero-blob"></div>
+        <img src="https://images.unsplash.com/photo-1592982537447-6f2a6a0a3023?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Agriculture Market">
+        
+        <!-- Floating UI Elements for mind-blowing effect -->
+        <div class="glass-panel" style="position: absolute; bottom: -20px; left: -40px; padding: 1rem; border-radius: 16px; display: flex; align-items: center; gap: 15px; animation: float 6s ease-in-out infinite reverse;">
+            <div style="width: 50px; height: 50px; border-radius: 50%; background: #2ecc71; display: flex; justify-content: center; align-items: center; color: white; font-size: 1.5rem;">
+                <i class="fa-solid fa-chart-line"></i>
+            </div>
+            <div>
+                <p style="margin:0; font-size: 0.8rem; color: #64748b; font-weight: 700;">Profits Increased</p>
+                <p style="margin:0; font-size: 1.2rem; font-weight: 900; color: #1e293b;">+45%</p>
+            </div>
+        </div>
+
+        <div class="glass-panel" style="position: absolute; top: 40px; right: -30px; padding: 1rem; border-radius: 16px; display: flex; align-items: center; gap: 15px; animation: float 7s ease-in-out infinite;">
+            <div style="width: 50px; height: 50px; border-radius: 50%; background: var(--accent-color); display: flex; justify-content: center; align-items: center; color: white; font-size: 1.5rem;">
+                <i class="fa-solid fa-robot"></i>
+            </div>
+            <div>
+                <p style="margin:0; font-size: 0.8rem; color: #64748b; font-weight: 700;">AI Price Predictor</p>
+                <p style="margin:0; font-size: 1.2rem; font-weight: 900; color: #1e293b;">Active</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="container" style="margin-top: 6rem; margin-bottom: 6rem;">
+    <div style="text-align: center; margin-bottom: 4rem;" class="fade-in">
+        <h2 style="font-size: 3rem; font-weight: 900; color: var(--text-dark);">Why Choose <span style="color: var(--primary-light);">FarmConnect?</span></h2>
+        <p style="color: #64748b; font-size: 1.1rem; max-width: 600px; margin: 1rem auto;">We leverage modern technology to bring transparency and efficiency to the agricultural supply chain.</p>
+    </div>
+    
+    <div class="card-grid">
+        <div class="glass-panel feature-box fade-in" style="animation-delay: 0.1s;">
+            <div class="feature-icon-wrapper">
+                <i class="fa-solid fa-hand-holding-dollar"></i>
+            </div>
+            <h3>Zero Middlemen</h3>
+            <p>Farmers retain 100% of the crop value. Buyers get fresher, high-quality produce at unbeatable direct prices.</p>
+        </div>
+        
+        <div class="glass-panel feature-box fade-in" style="animation-delay: 0.3s;">
+            <div class="feature-icon-wrapper" style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+            </div>
+            <h3>AI Price Prediction</h3>
+            <p>Make data-driven decisions with our Machine Learning powered crop market price estimator based on real-time data.</p>
+        </div>
+        
+        <div class="glass-panel feature-box fade-in" style="animation-delay: 0.5s;">
+            <div class="feature-icon-wrapper" style="background: linear-gradient(135deg, var(--accent-light) 0%, var(--accent-color) 100%);">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <h3>Total Transparency</h3>
+            <p>Direct chat and communication between farmers and buyers ensures complete trust and seamless transactions.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Call to action section -->
+<div style="background: var(--text-dark); color: white; padding: 6rem 5%; text-align: center; position: relative; overflow: hidden;">
+    <div style="position: absolute; top: -50%; left: -10%; width: 50%; height: 200%; background: radial-gradient(circle, rgba(58,123,213,0.2) 0%, transparent 60%); z-index: 1;"></div>
+    <div style="position: relative; z-index: 2; max-width: 800px; margin: 0 auto;" class="fade-in">
+        <h2 style="font-size: 3.5rem; font-weight: 900; margin-bottom: 1.5rem;">Ready to transform agriculture?</h2>
+        <p style="font-size: 1.2rem; color: #cbd5e1; margin-bottom: 2.5rem;">Join thousands of farmers and buyers already using FarmConnect to revolutionize the way we trade produce.</p>
+        <a href="{{ url_for('auth.signup') }}" class="btn btn-accent btn-lg" style="padding: 1rem 3rem; font-size: 1.2rem; border-radius: 50px;">
+            Join the Revolution
+        </a>
+    </div>
+</div>
+{% endblock %}

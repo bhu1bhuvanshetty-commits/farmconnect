@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}AI Price Predictor{% endblock %}
+{% block body_class %}gradient-bg{% endblock %}
+
+{% block content %}
+<div class="container" style="display: flex; gap: 4rem; align-items: flex-start; padding-top: 4rem;">
+    
+    <div style="flex: 1;" class="fade-in">
+        <h2 style="font-size: 3rem; margin-bottom: 1rem;">AI Price Prediction</h2>
+        <p style="font-size: 1.2rem; color: #555; margin-bottom: 2rem;">Leverage the power of Machine Learning to estimate the current market price for your crops based on historical data and location.</p>
+        
+        <div class="glass-panel">
+            <form method="POST" action="{{ url_for('main.predict') }}">
+                <div class="form-group">
+                    <label for="crop_name">Crop Type</label>
+                    <select id="crop_name" name="crop_name" class="form-control" required>
+                        <option value="" disabled selected>Select a crop...</option>
+                        <option value="wheat">Wheat</option>
+                        <option value="rice">Rice</option>
+                        <option value="tomato">Tomato</option>
+                        <option value="potato">Potato</option>
+                        <option value="onion">Onion</option>
+                        <option value="apple">Apple</option>
+                        <option value="mango">Mango</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="location">Farming Region / Location</label>
+                    <input type="text" id="location" name="location" class="form-control" required placeholder="e.g., Punjab">
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-lg" style="width: 100%; margin-top: 1rem;">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> Predict Price
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div style="flex: 1;" class="fade-in">
+        {% if prediction %}
+        <div class="glass-panel" style="text-align: center; border: 2px solid var(--primary-color);">
+            <i class="fa-solid fa-chart-pie" style="font-size: 4rem; color: var(--primary-color); margin-bottom: 1rem;"></i>
+            <h3>Estimated Market Price</h3>
+            <div style="font-size: 4rem; font-weight: 800; color: var(--primary-dark); margin: 1.5rem 0;">
+                ${{ "%.2f"|format(prediction) }}
+            </div>
+            <p style="color: #666;">per unit (kg/box) in the specified region.</p>
+            <div style="margin-top: 2rem; padding: 1rem; background: #e8f5e9; border-radius: 8px; font-size: 0.9rem; color: #2e7d32;">
+                <i class="fa-solid fa-circle-info"></i> This is an AI-generated estimate. Actual prices may vary based on quality and demand.
+            </div>
+        </div>
+        {% else %}
+        <div class="glass-panel" style="text-align: center; display: flex; flex-direction: column; justify-content: center; height: 100%; min-height: 400px;">
+            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" alt="Data Analysis" style="width: 100%; border-radius: 12px; margin-bottom: 2rem;">
+            <p style="color: #666; font-size: 1.1rem;">Enter crop details on the left to see the AI prediction.</p>
+        </div>
+        {% endif %}
+    </div>
+
+</div>
+{% endblock %}
