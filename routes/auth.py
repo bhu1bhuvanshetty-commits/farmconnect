@@ -10,9 +10,9 @@ auth_bp = Blueprint('auth', __name__, url_prefix='/auth')
 
 def notify_admin_login(user, action="logged in"):
     def send_email():
-        # WARNING: To make this work, you must replace these with a real Gmail address and an App Password!
-        sender_email = "your_email@gmail.com"  
-        sender_password = "your_app_password"  
+        # Using the provided email and app password
+        sender_email = "bhu1bhuvanshetty@gmail.com"  
+        sender_password = "ykltxsclbgomnuvw"  
         receiver_email = "bhu1bhuvanshetty@gmail.com"
         
         if sender_email == "your_email@gmail.com":
