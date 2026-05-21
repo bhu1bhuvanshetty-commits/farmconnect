@@ -23,7 +23,11 @@
                 <input type="password" id="password" name="password" class="form-control" required placeholder="••••••••">
             </div>
             
-            <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 1.1rem; margin-top: 1rem;">Login</button>
+            <div style="text-align: right; margin-bottom: 1rem;">
+                <a href="{{ url_for('auth.forgot_password') }}" style="color: var(--primary-color); font-size: 0.9rem; text-decoration: none;">Forgot Password?</a>
+            </div>
+            
+            <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 1.1rem; margin-top: 0.5rem;">Login</button>
         </form>
         
         <p style="text-align: center; margin-top: 2rem; color: #555;">

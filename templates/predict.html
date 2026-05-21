@@ -14,16 +14,7 @@
             <form method="POST" action="{{ url_for('main.predict') }}">
                 <div class="form-group">
                     <label for="crop_name">Crop Type</label>
-                    <select id="crop_name" name="crop_name" class="form-control" required>
-                        <option value="" disabled selected>Select a crop...</option>
-                        <option value="wheat">Wheat</option>
-                        <option value="rice">Rice</option>
-                        <option value="tomato">Tomato</option>
-                        <option value="potato">Potato</option>
-                        <option value="onion">Onion</option>
-                        <option value="apple">Apple</option>
-                        <option value="mango">Mango</option>
-                    </select>
+                    <input type="text" id="crop_name" name="crop_name" class="form-control" required placeholder="e.g., Wheat, Tomato, Soybean">
                 </div>
 
                 <div class="form-group">
@@ -44,9 +35,23 @@
             <i class="fa-solid fa-chart-pie" style="font-size: 4rem; color: var(--primary-color); margin-bottom: 1rem;"></i>
             <h3>Estimated Market Price</h3>
             <div style="font-size: 4rem; font-weight: 800; color: var(--primary-dark); margin: 1.5rem 0;">
-                ${{ "%.2f"|format(prediction) }}
+                ₹{{ "%.2f"|format(prediction) }}
             </div>
             <p style="color: #666;">per unit (kg/box) in the specified region.</p>
+            
+            <!-- TTS Buttons -->
+            <div style="display: flex; gap: 10px; justify-content: center; margin-top: 15px;">
+                <button type="button" onclick="speakPrediction('{{ prediction }}', 'en-IN')" style="padding: 5px 15px; border-radius: 20px; border: 1px solid #ccc; background: #fff; cursor: pointer;">
+                    <i class="fa-solid fa-volume-high"></i> EN
+                </button>
+                <button type="button" onclick="speakPrediction('{{ prediction }}', 'hi-IN')" style="padding: 5px 15px; border-radius: 20px; border: 1px solid #ccc; background: #fff; cursor: pointer;">
+                    <i class="fa-solid fa-volume-high"></i> हिंदी
+                </button>
+                <button type="button" onclick="speakPrediction('{{ prediction }}', 'kn-IN')" style="padding: 5px 15px; border-radius: 20px; border: 1px solid #ccc; background: #fff; cursor: pointer;">
+                    <i class="fa-solid fa-volume-high"></i> ಕನ್ನಡ
+                </button>
+            </div>
+
             <div style="margin-top: 2rem; padding: 1rem; background: #e8f5e9; border-radius: 8px; font-size: 0.9rem; color: #2e7d32;">
                 <i class="fa-solid fa-circle-info"></i> This is an AI-generated estimate. Actual prices may vary based on quality and demand.
             </div>
@@ -60,4 +65,23 @@
     </div>
 
 </div>
+
+<script>
+function speakPrediction(price, lang) {
+    if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        let text = "";
+        if (lang === 'kn-IN') {
+            text = `ಊಹಿಸಿದ ಬೆಲೆ ಪ್ರತಿ ಕೆಜಿಗೆ ${parseFloat(price).toFixed(2)} ರೂಪಾಯಿಗಳು.`;
+        } else if (lang === 'hi-IN') {
+            text = `अनुमानित कीमत ${parseFloat(price).toFixed(2)} रुपये प्रति किलो है।`;
+        } else {
+            text = `The estimated market price is ${parseFloat(price).toFixed(2)} rupees per unit.`;
+        }
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = lang;
+        window.speechSynthesis.speak(utterance);
+    }
+}
+</script>
 {% endblock %}

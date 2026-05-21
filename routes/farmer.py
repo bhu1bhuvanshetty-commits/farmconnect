@@ -1,8 +1,10 @@
-from flask import Blueprint, render_template, request, redirect, url_for, flash, current_app
+from flask import Blueprint, render_template, request, redirect, url_for, flash, current_app, jsonify
+import random
 from flask_login import login_required, current_user
 from models import db, Crop
 import os
 from werkzeug.utils import secure_filename
+from datetime import datetime, timedelta
 
 farmer_bp = Blueprint('farmer', __name__, url_prefix='/farmer')
 
@@ -49,6 +51,25 @@ def add_crop():
         image.save(os.path.join(current_app.config['UPLOAD_FOLDER'], filename))
         image_path = f"uploads/{filename}"
 
+    predicted_price_raw = request.form.get('predicted_price')
+    quality_grade = request.form.get('quality_grade', 'B')
+    demand_level = request.form.get('demand_level', 'Medium')
+    
+    validity_days_raw = request.form.get('validity_days', '7')
+    is_waste = request.form.get('is_waste') == 'on'
+    
+    try:
+        predicted_price = float(predicted_price_raw) if predicted_price_raw else None
+    except ValueError:
+        predicted_price = None
+
+    try:
+        validity_days = int(validity_days_raw)
+    except ValueError:
+        validity_days = 7
+        
+    valid_until = datetime.utcnow() + timedelta(days=validity_days)
+
     new_crop = Crop(
         farmer_id=current_user.id,
         name=name,
@@ -56,12 +77,44 @@ def add_crop():
         price=price,
         location=location,
         contact_number=contact_number,
-        image_path=image_path
+        image_path=image_path,
+        predicted_price=predicted_price,
+        quality_grade=quality_grade,
+        demand_level=demand_level,
+        valid_until=valid_until,
+        is_waste=is_waste
     )
     db.session.add(new_crop)
     db.session.commit()
     flash('Crop added successfully!', 'success')
     return redirect(url_for('farmer.dashboard'))
+
+@farmer_bp.route('/api/predict-price', methods=['POST'])
+@login_required
+def predict_price():
+    data = request.get_json()
+    crop_name = data.get('crop_name', '')
+    quantity = data.get('quantity', '')
+    location = data.get('location', '')
+    
+    # Mock AI logic for price prediction
+    base_price = 50.0
+    if 'tomato' in crop_name.lower():
+        base_price = 25.0
+    elif 'potato' in crop_name.lower():
+        base_price = 20.0
+    elif 'wheat' in crop_name.lower():
+        base_price = 35.0
+        
+    random_factor = random.uniform(0.9, 1.2)
+    predicted_price = round(base_price * random_factor, 2)
+    
+    demand = 'High' if random_factor > 1.05 else 'Medium' if random_factor > 0.95 else 'Low'
+    
+    return jsonify({
+        'predicted_price': predicted_price,
+        'demand_level': demand
+    })
 
 @farmer_bp.route('/delete_crop/<int:crop_id>', methods=['POST'])
 @login_required

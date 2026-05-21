@@ -567,3 +567,31 @@ footer {
     color: #64748b;
     line-height: 1.6;
 }
+
+/* Star Rating System */
+.rating-stars {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.rating-stars input {
+    display: none;
+}
+
+.rating-stars label {
+    font-size: 1.5rem;
+    color: #ccc;
+    cursor: pointer;
+    transition: color 0.2s;
+    padding: 0 0.1rem;
+}
+
+.rating-stars label::before {
+    content: '\2605'; /* Unicode for star */
+}
+
+.rating-stars input:checked ~ label,
+.rating-stars label:hover,
+.rating-stars label:hover ~ label {
+    color: #f39c12;
+}

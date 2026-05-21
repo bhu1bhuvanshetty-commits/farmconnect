@@ -1,92 +1,144 @@
 {% extends "base.html" %}
 
 {% block title %}Home{% endblock %}
-{% block body_class %}gradient-bg{% endblock %}
 
 {% block content %}
-<section class="hero">
-    <div class="hero-content fade-in" style="animation-delay: 0.1s;">
-        <span class="hero-tag"><i class="fa-solid fa-bolt"></i> The Future of Agriculture</span>
-        <h1>Direct from Farm to <span>Your Table</span></h1>
-        <p>A smart, AI-powered marketplace connecting farmers directly with buyers. Cut out the middlemen, ensure fair prices, and support sustainable, transparent agriculture.</p>
-        <div style="display: flex; gap: 1.5rem; margin-top: 2rem;">
-            <a href="{{ url_for('auth.signup') }}" class="btn btn-primary btn-lg" style="padding: 1rem 2.5rem; font-size: 1.1rem;">
-                Get Started <i class="fa-solid fa-arrow-right"></i>
-            </a>
-            <a href="{{ url_for('buyer.dashboard') }}" class="btn btn-outline btn-lg" style="padding: 1rem 2.5rem; font-size: 1.1rem; background: rgba(255,255,255,0.5);">
-                Explore Market
-            </a>
-        </div>
-    </div>
-    <div class="hero-image fade-in" style="animation-delay: 0.3s;">
-        <div class="hero-blob"></div>
-        <img src="https://images.unsplash.com/photo-1592982537447-6f2a6a0a3023?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Agriculture Market">
+<div class="overflow-hidden">
+    <!-- Hero Section -->
+    <section class="relative bg-brand-50 pt-20 pb-32 lg:pt-32 lg:pb-40">
+        <div class="absolute inset-0 bg-gradient-to-br from-green-50 to-brand-100 opacity-90"></div>
         
-        <!-- Floating UI Elements for mind-blowing effect -->
-        <div class="glass-panel" style="position: absolute; bottom: -20px; left: -40px; padding: 1rem; border-radius: 16px; display: flex; align-items: center; gap: 15px; animation: float 6s ease-in-out infinite reverse;">
-            <div style="width: 50px; height: 50px; border-radius: 50%; background: #2ecc71; display: flex; justify-content: center; align-items: center; color: white; font-size: 1.5rem;">
-                <i class="fa-solid fa-chart-line"></i>
-            </div>
-            <div>
-                <p style="margin:0; font-size: 0.8rem; color: #64748b; font-weight: 700;">Profits Increased</p>
-                <p style="margin:0; font-size: 1.2rem; font-weight: 900; color: #1e293b;">+45%</p>
-            </div>
-        </div>
+        <!-- Decorative blobs -->
+        <div class="absolute top-0 -left-4 w-72 h-72 bg-brand-300 rounded-full mix-blend-multiply filter blur-2xl opacity-30 animate-blob"></div>
+        <div class="absolute top-0 -right-4 w-72 h-72 bg-yellow-300 rounded-full mix-blend-multiply filter blur-2xl opacity-30 animate-blob animation-delay-2000"></div>
+        <div class="absolute -bottom-8 left-20 w-72 h-72 bg-green-400 rounded-full mix-blend-multiply filter blur-2xl opacity-30 animate-blob animation-delay-4000"></div>
 
-        <div class="glass-panel" style="position: absolute; top: 40px; right: -30px; padding: 1rem; border-radius: 16px; display: flex; align-items: center; gap: 15px; animation: float 7s ease-in-out infinite;">
-            <div style="width: 50px; height: 50px; border-radius: 50%; background: var(--accent-color); display: flex; justify-content: center; align-items: center; color: white; font-size: 1.5rem;">
-                <i class="fa-solid fa-robot"></i>
-            </div>
-            <div>
-                <p style="margin:0; font-size: 0.8rem; color: #64748b; font-weight: 700;">AI Price Predictor</p>
-                <p style="margin:0; font-size: 1.2rem; font-weight: 900; color: #1e293b;">Active</p>
-            </div>
-        </div>
-    </div>
-</section>
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <!-- Hero Text -->
+                <div class="lg:w-1/2 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-100 text-brand-700 font-semibold text-sm mb-6 shadow-sm border border-brand-200">
+                        <span class="flex h-2 w-2 relative">
+                          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-500 opacity-75"></span>
+                          <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-600"></span>
+                        </span>
+                        Powered by AI & Machine Learning
+                    </div>
+                    <h1 class="text-5xl lg:text-6xl font-extrabold text-gray-900 leading-tight mb-6 tracking-tight">
+                        Smart Farming meets the <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-green-400">Digital Age</span>
+                    </h1>
+                    <p class="text-lg lg:text-xl text-gray-600 mb-8 max-w-2xl mx-auto lg:mx-0">
+                        FarmConnect AI+ revolutionizes agriculture. Predict crop prices, analyze crop quality with AI, and trade directly in a transparent marketplace without middlemen.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="{{ url_for('auth.signup') }}" class="bg-brand-600 hover:bg-brand-700 text-white font-bold py-4 px-8 rounded-full shadow-lg transition-all hover:shadow-xl hover:-translate-y-1 text-center">
+                            Get Started <i class="fa-solid fa-arrow-right ml-2"></i>
+                        </a>
+                        <a href="{{ url_for('buyer.dashboard') }}" class="bg-white hover:bg-gray-50 text-gray-800 font-bold py-4 px-8 rounded-full shadow-md border border-gray-200 transition-all text-center">
+                            Explore Marketplace
+                        </a>
+                    </div>
+                </div>
 
-<div class="container" style="margin-top: 6rem; margin-bottom: 6rem;">
-    <div style="text-align: center; margin-bottom: 4rem;" class="fade-in">
-        <h2 style="font-size: 3rem; font-weight: 900; color: var(--text-dark);">Why Choose <span style="color: var(--primary-light);">FarmConnect?</span></h2>
-        <p style="color: #64748b; font-size: 1.1rem; max-width: 600px; margin: 1rem auto;">We leverage modern technology to bring transparency and efficiency to the agricultural supply chain.</p>
-    </div>
-    
-    <div class="card-grid">
-        <div class="glass-panel feature-box fade-in" style="animation-delay: 0.1s;">
-            <div class="feature-icon-wrapper">
-                <i class="fa-solid fa-hand-holding-dollar"></i>
+                <!-- Hero Image & Floating Cards -->
+                <div class="lg:w-1/2 relative mt-10 lg:mt-0">
+                    <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Smart Farming" class="rounded-3xl shadow-2xl object-cover h-[500px] w-full border-4 border-white">
+                    
+                    <!-- Floating Card 1 -->
+                    <div class="absolute -bottom-6 -left-6 bg-white/90 backdrop-blur-md p-4 rounded-2xl shadow-xl border border-white/50 flex items-center gap-4 animate-bounce" style="animation-duration: 3s;">
+                        <div class="w-12 h-12 rounded-full bg-brand-100 flex justify-center items-center text-brand-600 text-xl">
+                            <i class="fa-solid fa-robot"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold text-gray-500 uppercase tracking-wider">AI Analysis</p>
+                            <p class="text-lg font-black text-gray-800">Grade A Quality</p>
+                        </div>
+                    </div>
+
+                    <!-- Floating Card 2 -->
+                    <div class="absolute top-10 -right-6 bg-white/90 backdrop-blur-md p-4 rounded-2xl shadow-xl border border-white/50 flex items-center gap-4 animate-bounce" style="animation-duration: 4s; animation-delay: 1s;">
+                        <div class="w-12 h-12 rounded-full bg-blue-100 flex justify-center items-center text-blue-600 text-xl">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold text-gray-500 uppercase tracking-wider">Price Prediction</p>
+                            <p class="text-lg font-black text-gray-800">₹25.50 / kg</p>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <h3>Zero Middlemen</h3>
-            <p>Farmers retain 100% of the crop value. Buyers get fresher, high-quality produce at unbeatable direct prices.</p>
         </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl font-extrabold text-gray-900 mb-4">AI-Powered Features for Modern Farmers</h2>
+                <p class="text-gray-600 text-lg">We leverage state-of-the-art machine learning models to maximize your profits and streamline your workflow.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <a href="{{ url_for('farmer.dashboard') }}" class="bg-gray-50 rounded-3xl p-8 border border-gray-100 hover:shadow-xl transition duration-300 group block cursor-pointer">
+                    <div class="w-16 h-16 rounded-2xl bg-brand-100 flex items-center justify-center text-brand-600 text-2xl mb-6 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-microphone-lines"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Voice Upload</h3>
+                    <p class="text-gray-600">Too busy in the field? Just speak to our AI assistant to instantly create crop listings without typing a single word.</p>
+                </a>
+
+                <!-- Feature 2 -->
+                <a href="{{ url_for('farmer.dashboard') }}" class="bg-gray-50 rounded-3xl p-8 border border-gray-100 hover:shadow-xl transition duration-300 group block cursor-pointer">
+                    <div class="w-16 h-16 rounded-2xl bg-purple-100 flex items-center justify-center text-purple-600 text-2xl mb-6 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Visual Quality AI</h3>
+                    <p class="text-gray-600">Upload a picture of your harvest. Our AI scans for freshness and disease, automatically grading your crop for buyers.</p>
+                </a>
+
+                <!-- Feature 3 -->
+                <a href="{{ url_for('main.predict') }}" class="bg-gray-50 rounded-3xl p-8 border border-gray-100 hover:shadow-xl transition duration-300 group block cursor-pointer">
+                    <div class="w-16 h-16 rounded-2xl bg-blue-100 flex items-center justify-center text-blue-600 text-2xl mb-6 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-magnifying-glass-chart"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Price Prediction</h3>
+                    <p class="text-gray-600">Stop guessing. Our ML model analyzes market trends, seasonality, and demand to suggest the most profitable selling price.</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Score Section CTA -->
+    <section class="py-20 bg-gray-900 text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+        <div class="absolute top-0 right-0 w-96 h-96 bg-brand-500 rounded-full filter blur-[100px] opacity-20"></div>
         
-        <div class="glass-panel feature-box fade-in" style="animation-delay: 0.3s;">
-            <div class="feature-icon-wrapper" style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);">
-                <i class="fa-solid fa-wand-magic-sparkles"></i>
-            </div>
-            <h3>AI Price Prediction</h3>
-            <p>Make data-driven decisions with our Machine Learning powered crop market price estimator based on real-time data.</p>
+        <div class="container mx-auto px-4 relative z-10 text-center">
+            <h2 class="text-4xl font-black mb-6">Build Your Reputation with Trust Scores</h2>
+            <p class="text-xl text-gray-400 max-w-2xl mx-auto mb-10">Our gamified trust system rewards reliable farmers with Gold, Silver, and Bronze badges, giving buyers total confidence.</p>
+            <a href="{{ url_for('auth.signup') }}" class="inline-block bg-brand-500 hover:bg-brand-600 text-white font-bold py-4 px-10 rounded-full shadow-lg transition-all hover:scale-105 text-lg">
+                Join the Revolution Today
+            </a>
         </div>
-        
-        <div class="glass-panel feature-box fade-in" style="animation-delay: 0.5s;">
-            <div class="feature-icon-wrapper" style="background: linear-gradient(135deg, var(--accent-light) 0%, var(--accent-color) 100%);">
-                <i class="fa-solid fa-shield-halved"></i>
-            </div>
-            <h3>Total Transparency</h3>
-            <p>Direct chat and communication between farmers and buyers ensures complete trust and seamless transactions.</p>
-        </div>
-    </div>
+    </section>
 </div>
 
-<!-- Call to action section -->
-<div style="background: var(--text-dark); color: white; padding: 6rem 5%; text-align: center; position: relative; overflow: hidden;">
-    <div style="position: absolute; top: -50%; left: -10%; width: 50%; height: 200%; background: radial-gradient(circle, rgba(58,123,213,0.2) 0%, transparent 60%); z-index: 1;"></div>
-    <div style="position: relative; z-index: 2; max-width: 800px; margin: 0 auto;" class="fade-in">
-        <h2 style="font-size: 3.5rem; font-weight: 900; margin-bottom: 1.5rem;">Ready to transform agriculture?</h2>
-        <p style="font-size: 1.2rem; color: #cbd5e1; margin-bottom: 2.5rem;">Join thousands of farmers and buyers already using FarmConnect to revolutionize the way we trade produce.</p>
-        <a href="{{ url_for('auth.signup') }}" class="btn btn-accent btn-lg" style="padding: 1rem 3rem; font-size: 1.2rem; border-radius: 50px;">
-            Join the Revolution
-        </a>
-    </div>
-</div>
+<style>
+    @keyframes blob {
+        0% { transform: translate(0px, 0px) scale(1); }
+        33% { transform: translate(30px, -50px) scale(1.1); }
+        66% { transform: translate(-20px, 20px) scale(0.9); }
+        100% { transform: translate(0px, 0px) scale(1); }
+    }
+    .animate-blob {
+        animation: blob 7s infinite;
+    }
+    .animation-delay-2000 {
+        animation-delay: 2s;
+    }
+    .animation-delay-4000 {
+        animation-delay: 4s;
+    }
+</style>
 {% endblock %}
