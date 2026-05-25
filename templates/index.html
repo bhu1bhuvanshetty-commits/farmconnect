@@ -45,7 +45,7 @@
                     <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Smart Farming" class="rounded-3xl shadow-2xl object-cover h-[500px] w-full border-4 border-white">
                     
                     <!-- Floating Card 1 -->
-                    <div class="absolute -bottom-6 -left-6 bg-white/90 backdrop-blur-md p-4 rounded-2xl shadow-xl border border-white/50 flex items-center gap-4 animate-bounce" style="animation-duration: 3s;">
+                    <a href="{{ url_for('farmer.dashboard') }}" class="absolute -bottom-6 -left-6 bg-white/90 backdrop-blur-md p-4 rounded-2xl shadow-xl border border-white/50 flex items-center gap-4 animate-bounce hover:scale-105 transition-transform cursor-pointer" style="animation-duration: 3s; text-decoration: none;">
                         <div class="w-12 h-12 rounded-full bg-brand-100 flex justify-center items-center text-brand-600 text-xl">
                             <i class="fa-solid fa-robot"></i>
                         </div>
@@ -53,10 +53,10 @@
                             <p class="text-xs font-bold text-gray-500 uppercase tracking-wider">AI Analysis</p>
                             <p class="text-lg font-black text-gray-800">Grade A Quality</p>
                         </div>
-                    </div>
+                    </a>
 
                     <!-- Floating Card 2 -->
-                    <div class="absolute top-10 -right-6 bg-white/90 backdrop-blur-md p-4 rounded-2xl shadow-xl border border-white/50 flex items-center gap-4 animate-bounce" style="animation-duration: 4s; animation-delay: 1s;">
+                    <a href="{{ url_for('main.predict') }}" class="absolute top-10 -right-6 bg-white/90 backdrop-blur-md p-4 rounded-2xl shadow-xl border border-white/50 flex items-center gap-4 animate-bounce hover:scale-105 transition-transform cursor-pointer" style="animation-duration: 4s; animation-delay: 1s; text-decoration: none;">
                         <div class="w-12 h-12 rounded-full bg-blue-100 flex justify-center items-center text-blue-600 text-xl">
                             <i class="fa-solid fa-chart-line"></i>
                         </div>
@@ -64,7 +64,7 @@
                             <p class="text-xs font-bold text-gray-500 uppercase tracking-wider">Price Prediction</p>
                             <p class="text-lg font-black text-gray-800">₹25.50 / kg</p>
                         </div>
-                    </div>
+                    </a>
                 </div>
             </div>
         </div>

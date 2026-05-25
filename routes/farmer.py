@@ -57,7 +57,18 @@ def add_crop():
     
     validity_days_raw = request.form.get('validity_days', '7')
     is_waste = request.form.get('is_waste') == 'on'
+    waste_category = request.form.get('waste_category')
+    emergency_pickup = request.form.get('emergency_pickup') == 'on'
+    lat_raw = request.form.get('latitude')
+    lng_raw = request.form.get('longitude')
     
+    latitude = None
+    longitude = None
+    try:
+        if lat_raw: latitude = float(lat_raw)
+        if lng_raw: longitude = float(lng_raw)
+    except ValueError:
+        pass
     try:
         predicted_price = float(predicted_price_raw) if predicted_price_raw else None
     except ValueError:
@@ -82,7 +93,11 @@ def add_crop():
         quality_grade=quality_grade,
         demand_level=demand_level,
         valid_until=valid_until,
-        is_waste=is_waste
+        is_waste=is_waste,
+        waste_category=waste_category,
+        emergency_pickup=emergency_pickup,
+        latitude=latitude,
+        longitude=longitude
     )
     db.session.add(new_crop)
     db.session.commit()

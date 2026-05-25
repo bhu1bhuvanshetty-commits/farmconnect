@@ -15,6 +15,8 @@ class User(UserMixin, db.Model):
     
     trust_score = db.Column(db.Float, default=85.0) # Default starting trust score
     total_sales = db.Column(db.Integer, default=0)
+    latitude = db.Column(db.Float, nullable=True)
+    longitude = db.Column(db.Float, nullable=True)
     
     @property
     def average_rating(self):
@@ -41,6 +43,10 @@ class Crop(db.Model):
     
     valid_until = db.Column(db.DateTime, nullable=True)
     is_waste = db.Column(db.Boolean, default=False)
+    waste_category = db.Column(db.String(50), nullable=True) # cattle_feed, biogas, compost
+    emergency_pickup = db.Column(db.Boolean, default=False)
+    latitude = db.Column(db.Float, nullable=True)
+    longitude = db.Column(db.Float, nullable=True)
 
 class Feedback(db.Model):
     id = db.Column(db.Integer, primary_key=True)

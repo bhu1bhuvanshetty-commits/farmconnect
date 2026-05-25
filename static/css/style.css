@@ -24,42 +24,60 @@
 }
 
 body {
-    background-color: var(--bg-light);
+    background: linear-gradient(-45deg, #e0f2fe, #fdf4ff, #dcfce7, #f3e8ff);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
     color: var(--text-dark);
     display: flex;
     flex-direction: column;
     min-height: 100vh;
     overflow-x: hidden;
+    position: relative;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Global decorative glowing blobs */
+body::before, body::after {
+    content: '';
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(100px);
+    z-index: -1;
+    opacity: 0.6;
+    animation: floatBlob 12s ease-in-out infinite alternate;
+}
+
+body::before {
+    top: -10%;
+    left: -10%;
+    width: 500px;
+    height: 500px;
+    background: rgba(58, 123, 213, 0.4);
+}
+
+body::after {
+    bottom: -10%;
+    right: -10%;
+    width: 600px;
+    height: 600px;
+    background: rgba(255, 117, 140, 0.4);
+    animation-delay: -6s;
+}
+
+@keyframes floatBlob {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(8%, 10%) scale(1.15); }
 }
 
 /* Background gradient for specific pages */
 .gradient-bg {
-    background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
     position: relative;
-}
-
-.gradient-bg::before {
-    content: '';
-    position: absolute;
-    top: -10%;
-    left: -10%;
-    width: 50%;
-    height: 50%;
-    background: radial-gradient(circle, rgba(58,123,213,0.15) 0%, rgba(255,255,255,0) 70%);
-    z-index: -1;
-    border-radius: 50%;
-}
-
-.gradient-bg::after {
-    content: '';
-    position: absolute;
-    bottom: -10%;
-    right: -10%;
-    width: 50%;
-    height: 50%;
-    background: radial-gradient(circle, rgba(255,117,140,0.15) 0%, rgba(255,255,255,0) 70%);
-    z-index: -1;
-    border-radius: 50%;
+    background: transparent;
 }
 
 /* Glassmorphism components */
@@ -594,4 +612,55 @@ footer {
 .rating-stars label:hover,
 .rating-stars label:hover ~ label {
     color: #f39c12;
+}
+
+/* --- Mobile Responsiveness --- */
+@media (max-width: 768px) {
+    /* Stack flex layouts vertically for all containers with inline flex */
+    .container {
+        flex-direction: column !important;
+        gap: 2rem !important;
+        padding: 2rem 5% !important;
+    }
+    
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 4rem 5% 2rem 5%;
+    }
+    
+    .hero-content {
+        max-width: 100%;
+        margin-bottom: 2rem;
+    }
+    
+    .hero-content h1 {
+        font-size: 2.8rem;
+    }
+    
+    .hero-image {
+        max-width: 100%;
+    }
+    
+    /* Navbar Wrapping */
+    .navbar {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem;
+    }
+    
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem;
+    }
+    
+    .glass-panel {
+        padding: 1.5rem;
+    }
+    
+    /* Make prediction text fit */
+    h3 {
+        font-size: 1.5rem;
+    }
 }

@@ -2,6 +2,11 @@
 
 {% block title %}Farmer Dashboard{% endblock %}
 
+{% block head %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+{% endblock %}
+
 {% block content %}
 <div class="container mx-auto px-4 py-8">
     <!-- Header & Trust Score -->
@@ -43,7 +48,7 @@
 
     <div class="flex justify-between items-center mb-6">
         <h3 class="text-2xl font-bold text-gray-800">Your Active Listings</h3>
-        <button onclick="document.getElementById('addCropModal').style.display='flex'" class="bg-brand-600 hover:bg-brand-700 text-white font-bold py-2 px-4 rounded-lg shadow-md transition-all hover:-translate-y-0.5">
+        <button onclick="openAddCropModal()" class="bg-brand-600 hover:bg-brand-700 text-white font-bold py-2 px-4 rounded-lg shadow-md transition-all hover:-translate-y-0.5">
             <i class="fa-solid fa-plus mr-2"></i> Add New Crop
         </button>
     </div>
@@ -116,17 +121,48 @@
                             <input type="text" id="contact_number" name="contact_number" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-brand-500 outline-none" required placeholder="+1 234 567 8900">
                         </div>
                     </div>
+                    
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Pinpoint Exact Pickup Location</label>
+                        <div id="farmMap" style="height: 200px; width: 100%; border-radius: 0.5rem; z-index: 10;"></div>
+                        <p class="text-xs text-gray-500 mt-1"><i class="fa-solid fa-circle-info"></i> Drag the marker to set your exact farm or pickup location.</p>
+                    </div>
+
+                    <input type="hidden" name="latitude" id="latitude_input">
+                    <input type="hidden" name="longitude" id="longitude_input">
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                         <div>
                             <label class="block text-sm font-medium text-gray-700 mb-1">Validity Period (Days)</label>
                             <input type="number" id="validity_days" name="validity_days" min="1" max="365" value="7" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-brand-500 outline-none" required>
                         </div>
-                        <div class="flex items-center mt-6">
-                            <input type="checkbox" id="is_waste" name="is_waste" class="h-5 w-5 text-brand-600 focus:ring-brand-500 border-gray-300 rounded">
-                            <label for="is_waste" class="ml-2 block text-sm text-gray-900 font-bold">
-                                Sell as Waste/Cattle Feed <span class="text-xs text-gray-500 font-normal">(Discounted)</span>
-                            </label>
+                        <div class="flex flex-col justify-center mt-2">
+                            <div class="flex items-center">
+                                <input type="checkbox" id="is_waste" name="is_waste" onchange="toggleWasteFields()" class="h-5 w-5 text-brand-600 focus:ring-brand-500 border-gray-300 rounded">
+                                <label for="is_waste" class="ml-2 block text-sm text-gray-900 font-bold">
+                                    Sell as Waste/Low-Grade <span class="text-xs text-gray-500 font-normal">(Exchange)</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Waste Details (Hidden by default) -->
+                    <div id="waste_fields" style="display: none;" class="bg-orange-50 border border-orange-200 rounded-lg p-4 mb-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Waste Category</label>
+                                <select name="waste_category" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-orange-500 outline-none">
+                                    <option value="cattle_feed">Cattle / Poultry Feed</option>
+                                    <option value="biogas">Biogas Material</option>
+                                    <option value="compost">Compost Waste</option>
+                                </select>
+                            </div>
+                            <div class="flex items-center mt-6">
+                                <input type="checkbox" id="emergency_pickup" name="emergency_pickup" class="h-5 w-5 text-red-600 focus:ring-red-500 border-gray-300 rounded">
+                                <label for="emergency_pickup" class="ml-2 block text-sm text-red-700 font-bold">
+                                    Urgent Same-Day Pickup Needed!
+                                </label>
+                            </div>
                         </div>
                     </div>
 
@@ -238,12 +274,20 @@ function speakCropDetails(cropName, price, quantity, location, farmerName, lang)
         window.speechSynthesis.cancel();
         
         let text = "";
+        const priceStr = parseFloat(price).toFixed(2);
+        
         if (lang === 'kn-IN') {
-            text = `ಬೆಳೆ: ${cropName}, ಪ್ರಮಾಣ: ${quantity}, ಬೆಲೆ: ${price} ರೂಪಾಯಿ, ರೈತ: ${farmerName}, ಸ್ಥಳ: ${location}.`;
+            const knDigits = ['೦', '೧', '೨', '೩', '೪', '೫', '೬', '೭', '೮', '೯'];
+            const knPrice = priceStr.replace(/[0-9]/g, d => knDigits[d]);
+            const knQty = quantity.toString().replace(/[0-9]/g, d => knDigits[d]);
+            text = `ಬೆಳೆ: ${cropName}, ಪ್ರಮಾಣ: ${knQty}, ಬೆಲೆ: ${knPrice} ರೂಪಾಯಿ, ರೈತ: ${farmerName}, ಸ್ಥಳ: ${location}.`;
         } else if (lang === 'hi-IN') {
-            text = `फ़सल: ${cropName}, मात्रा: ${quantity}, कीमत: ${price} रुपये, किसान: ${farmerName}, स्थान: ${location}.`;
+            const hiDigits = ['०', '१', '२', '३', '४', '५', '६', '७', '८', '९'];
+            const hiPrice = priceStr.replace(/[0-9]/g, d => hiDigits[d]);
+            const hiQty = quantity.toString().replace(/[0-9]/g, d => hiDigits[d]);
+            text = `फ़सल: ${cropName}, मात्रा: ${hiQty}, कीमत: ${hiPrice} रुपये, किसान: ${farmerName}, स्थान: ${location}.`;
         } else {
-            text = `Crop: ${cropName}. Quantity: ${quantity}. Price: ₹${price}. Farmer: ${farmerName}. Location: ${location}.`;
+            text = `Crop: ${cropName}. Quantity: ${quantity}. Price: ₹${priceStr}. Farmer: ${farmerName}. Location: ${location}.`;
         }
 
         const utterance = new SpeechSynthesisUtterance(text);
@@ -251,6 +295,55 @@ function speakCropDetails(cropName, price, quantity, location, farmerName, lang)
         window.speechSynthesis.speak(utterance);
     } else {
         alert("Sorry, your browser doesn't support text to speech!");
+    }
+}
+
+function toggleWasteFields() {
+    const isWaste = document.getElementById('is_waste').checked;
+    document.getElementById('waste_fields').style.display = isWaste ? 'block' : 'none';
+}
+
+let map;
+let marker;
+
+function openAddCropModal() {
+    document.getElementById('addCropModal').style.display='flex';
+    if(!map) {
+        // slight delay to allow modal to display before Leaflet calculates size
+        setTimeout(initMap, 100);
+    } else {
+        setTimeout(() => map.invalidateSize(), 100);
+    }
+}
+
+function initMap() {
+    map = L.map('farmMap').setView([20.5937, 78.9629], 5);
+    
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap'
+    }).addTo(map);
+
+    marker = L.marker([20.5937, 78.9629], {draggable: true}).addTo(map);
+    
+    marker.on('dragend', function(e) {
+        const position = marker.getLatLng();
+        document.getElementById('latitude_input').value = position.lat;
+        document.getElementById('longitude_input').value = position.lng;
+    });
+
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(position => {
+            const lat = position.coords.latitude;
+            const lng = position.coords.longitude;
+            
+            map.setView([lat, lng], 13);
+            marker.setLatLng([lat, lng]);
+            
+            document.getElementById('latitude_input').value = lat;
+            document.getElementById('longitude_input').value = lng;
+        }, error => {
+            console.log("Geolocation error:", error);
+        });
     }
 }
 

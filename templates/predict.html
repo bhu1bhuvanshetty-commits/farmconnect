@@ -18,8 +18,13 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="location">Farming Region / Location</label>
-                    <input type="text" id="location" name="location" class="form-control" required placeholder="e.g., Punjab">
+                    <label for="state">State</label>
+                    <input type="text" id="state" name="state" class="form-control" required placeholder="e.g., Karnataka">
+                </div>
+                
+                <div class="form-group">
+                    <label for="district">District</label>
+                    <input type="text" id="district" name="district" class="form-control" required placeholder="e.g., Bangalore">
                 </div>
 
                 <button type="submit" class="btn btn-primary btn-lg" style="width: 100%; margin-top: 1rem;">
@@ -30,30 +35,65 @@
     </div>
 
     <div style="flex: 1;" class="fade-in">
-        {% if prediction %}
-        <div class="glass-panel" style="text-align: center; border: 2px solid var(--primary-color);">
-            <i class="fa-solid fa-chart-pie" style="font-size: 4rem; color: var(--primary-color); margin-bottom: 1rem;"></i>
-            <h3>Estimated Market Price</h3>
-            <div style="font-size: 4rem; font-weight: 800; color: var(--primary-dark); margin: 1.5rem 0;">
-                ₹{{ "%.2f"|format(prediction) }}
-            </div>
-            <p style="color: #666;">per unit (kg/box) in the specified region.</p>
+        {% if prediction and crop_name and place %}
+        <div class="glass-panel" style="border: 2px solid var(--primary-color);">
             
-            <!-- TTS Buttons -->
-            <div style="display: flex; gap: 10px; justify-content: center; margin-top: 15px;">
-                <button type="button" onclick="speakPrediction('{{ prediction }}', 'en-IN')" style="padding: 5px 15px; border-radius: 20px; border: 1px solid #ccc; background: #fff; cursor: pointer;">
-                    <i class="fa-solid fa-volume-high"></i> EN
-                </button>
-                <button type="button" onclick="speakPrediction('{{ prediction }}', 'hi-IN')" style="padding: 5px 15px; border-radius: 20px; border: 1px solid #ccc; background: #fff; cursor: pointer;">
-                    <i class="fa-solid fa-volume-high"></i> हिंदी
-                </button>
-                <button type="button" onclick="speakPrediction('{{ prediction }}', 'kn-IN')" style="padding: 5px 15px; border-radius: 20px; border: 1px solid #ccc; background: #fff; cursor: pointer;">
-                    <i class="fa-solid fa-volume-high"></i> ಕನ್ನಡ
-                </button>
+            <!-- Exact string format requested by user -->
+            <div style="text-align: center; margin-bottom: 1.5rem;">
+                <h3 style="font-size: 1.8rem; font-weight: 700; color: var(--text-dark); margin-bottom: 0.5rem; line-height: 1.4;">
+                    <span style="color: var(--primary-color); text-transform: capitalize;">{{ crop_name }}</span> market price in <span style="text-transform: capitalize;">{{ place }}</span>: 
+                    <br><span style="font-size: 3.5rem; font-weight: 900; color: var(--primary-dark);">₹{{ "%.2f"|format(prediction.current_price) }}</span> per kg
+                </h3>
+                
+                <div style="display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 1rem;">
+                    {% if prediction.trend == 'Increasing' %}
+                        <span style="background: #dcfce7; color: #166534; padding: 5px 15px; border-radius: 20px; font-weight: bold;">
+                            <i class="fa-solid fa-arrow-trend-up"></i> Trending Up (+{{ prediction.trend_percentage }}%)
+                        </span>
+                    {% else %}
+                        <span style="background: #fee2e2; color: #991b1b; padding: 5px 15px; border-radius: 20px; font-weight: bold;">
+                            <i class="fa-solid fa-arrow-trend-down"></i> Trending Down (-{{ prediction.trend_percentage }}%)
+                        </span>
+                    {% endif %}
+                </div>
             </div>
 
-            <div style="margin-top: 2rem; padding: 1rem; background: #e8f5e9; border-radius: 8px; font-size: 0.9rem; color: #2e7d32;">
-                <i class="fa-solid fa-circle-info"></i> This is an AI-generated estimate. Actual prices may vary based on quality and demand.
+            <!-- Insights Grid -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
+                <div style="background: rgba(255,255,255,0.6); padding: 1rem; border-radius: 12px; border-left: 4px solid var(--primary-color);">
+                    <h4 style="color: #475569; font-size: 0.8rem; text-transform: uppercase; font-weight: 700; margin-bottom: 0.3rem;"><i class="fa-solid fa-robot"></i> AI Insight</h4>
+                    <p style="color: #1e293b; font-weight: 600; font-size: 0.95rem;">{{ prediction.insight }}</p>
+                </div>
+                <div style="background: rgba(255,255,255,0.6); padding: 1rem; border-radius: 12px; border-left: 4px solid #f59e0b;">
+                    <h4 style="color: #475569; font-size: 0.8rem; text-transform: uppercase; font-weight: 700; margin-bottom: 0.3rem;"><i class="fa-solid fa-clock"></i> Best Selling Time</h4>
+                    <p style="color: #1e293b; font-weight: 600; font-size: 0.95rem;">{{ prediction.best_time }}</p>
+                </div>
+                <div style="background: rgba(255,255,255,0.6); padding: 1rem; border-radius: 12px; border-left: 4px solid #10b981;">
+                    <h4 style="color: #475569; font-size: 0.8rem; text-transform: uppercase; font-weight: 700; margin-bottom: 0.3rem;"><i class="fa-solid fa-fire"></i> Demand Level</h4>
+                    <p style="color: #1e293b; font-weight: 600; font-size: 1.1rem;">{{ prediction.demand_level }}</p>
+                </div>
+                <div style="background: rgba(255,255,255,0.6); padding: 1rem; border-radius: 12px; border-left: 4px solid #3b82f6;">
+                    <h4 style="color: #475569; font-size: 0.8rem; text-transform: uppercase; font-weight: 700; margin-bottom: 0.3rem;"><i class="fa-solid fa-map-location-dot"></i> Nearby Markets</h4>
+                    <p style="color: #1e293b; font-weight: 600; font-size: 0.9rem;">{{ prediction.nearby_markets | join(", ") }}</p>
+                </div>
+            </div>
+
+            <!-- Chart -->
+            <div style="width: 100%; height: 200px; position: relative; margin-bottom: 1rem; background: white; border-radius: 12px; padding: 10px;">
+                <canvas id="priceHistoryChart"></canvas>
+            </div>
+
+            <!-- Multilingual / TTS Buttons -->
+            <div style="display: flex; gap: 10px; justify-content: center; margin-top: 15px; flex-wrap: wrap;">
+                <button type="button" onclick="speakPrediction('{{ prediction.current_price }}', 'en-IN')" style="padding: 8px 20px; border-radius: 20px; border: none; background: #f1f5f9; color: #334155; font-weight: bold; cursor: pointer; transition: all 0.2s; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+                    <i class="fa-solid fa-volume-high text-brand-500 mr-1"></i> Read in English
+                </button>
+                <button type="button" onclick="speakPrediction('{{ prediction.current_price }}', 'hi-IN')" style="padding: 8px 20px; border-radius: 20px; border: none; background: #f1f5f9; color: #334155; font-weight: bold; cursor: pointer; transition: all 0.2s; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+                    <i class="fa-solid fa-volume-high text-brand-500 mr-1"></i> हिंदी
+                </button>
+                <button type="button" onclick="speakPrediction('{{ prediction.current_price }}', 'kn-IN')" style="padding: 8px 20px; border-radius: 20px; border: none; background: #f1f5f9; color: #334155; font-weight: bold; cursor: pointer; transition: all 0.2s; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+                    <i class="fa-solid fa-volume-high text-brand-500 mr-1"></i> ಕನ್ನಡ
+                </button>
             </div>
         </div>
         {% else %}
@@ -66,17 +106,88 @@
 
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
+{% if prediction %}
+document.addEventListener('DOMContentLoaded', function() {
+    const ctx = document.getElementById('priceHistoryChart').getContext('2d');
+    
+    // Parse the JSON data passed from Flask
+    const labels = {{ prediction.labels | tojson }};
+    const dataPoints = {{ prediction.historical_data | tojson }};
+    const trendColor = '{{ "#22c55e" if prediction.trend == "Increasing" else "#ef4444" }}';
+    const bgGradient = ctx.createLinearGradient(0, 0, 0, 200);
+    
+    if ('{{ prediction.trend }}' === 'Increasing') {
+        bgGradient.addColorStop(0, 'rgba(34, 197, 94, 0.2)');
+        bgGradient.addColorStop(1, 'rgba(34, 197, 94, 0)');
+    } else {
+        bgGradient.addColorStop(0, 'rgba(239, 68, 68, 0.2)');
+        bgGradient.addColorStop(1, 'rgba(239, 68, 68, 0)');
+    }
+
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Price per kg (₹)',
+                data: dataPoints,
+                borderColor: trendColor,
+                backgroundColor: bgGradient,
+                borderWidth: 3,
+                tension: 0.4,
+                fill: true,
+                pointBackgroundColor: trendColor,
+                pointRadius: 4
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false },
+                tooltip: {
+                    callbacks: {
+                        label: function(context) {
+                            return '₹' + context.parsed.y.toFixed(2);
+                        }
+                    }
+                }
+            },
+            scales: {
+                y: { 
+                    beginAtZero: false,
+                    grid: { borderDash: [5, 5] },
+                    ticks: { callback: function(value) { return '₹' + value; } }
+                },
+                x: { grid: { display: false } }
+            }
+        }
+    });
+});
+{% endif %}
+
 function speakPrediction(price, lang) {
     if ('speechSynthesis' in window) {
         window.speechSynthesis.cancel();
         let text = "";
+        
+        const crop = {{ crop_name|tojson|safe if crop_name else '""' }};
+        const loc = {{ place|tojson|safe if place else '""' }};
+        
+        const priceStr = parseFloat(price).toFixed(2);
+        
         if (lang === 'kn-IN') {
-            text = `ಊಹಿಸಿದ ಬೆಲೆ ಪ್ರತಿ ಕೆಜಿಗೆ ${parseFloat(price).toFixed(2)} ರೂಪಾಯಿಗಳು.`;
+            const knDigits = ['೦', '೧', '೨', '೩', '೪', '೫', '೬', '೭', '೮', '೯'];
+            const knPrice = priceStr.replace(/[0-9]/g, d => knDigits[d]);
+            text = `${loc}ದಲ್ಲಿ ${crop}ದ ಮಾರುಕಟ್ಟೆ ಬೆಲೆ ಪ್ರತಿ ಕೆಜಿಗೆ ${knPrice} ರೂಪಾಯಿಗಳು.`;
         } else if (lang === 'hi-IN') {
-            text = `अनुमानित कीमत ${parseFloat(price).toFixed(2)} रुपये प्रति किलो है।`;
+            const hiDigits = ['०', '१', '२', '३', '४', '५', '६', '७', '८', '९'];
+            const hiPrice = priceStr.replace(/[0-9]/g, d => hiDigits[d]);
+            text = `${loc} में ${crop} की बाज़ार कीमत ${hiPrice} रुपये प्रति किलो है।`;
         } else {
-            text = `The estimated market price is ${parseFloat(price).toFixed(2)} rupees per unit.`;
+            text = `${crop} market price in ${loc} is ${priceStr} rupees per kg.`;
         }
         const utterance = new SpeechSynthesisUtterance(text);
         utterance.lang = lang;

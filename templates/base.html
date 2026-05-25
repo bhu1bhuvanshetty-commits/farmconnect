@@ -63,6 +63,7 @@
                     <li><a href="{{ url_for('farmer.dashboard') }}">Dashboard</a></li>
                 {% else %}
                     <li><a href="{{ url_for('buyer.dashboard') }}">Marketplace</a></li>
+                    <li><a href="{{ url_for('buyer.waste_exchange') }}" class="text-orange-500 font-bold"><i class="fa-solid fa-recycle"></i> Waste Exchange</a></li>
                 {% endif %}
                 <li><a href="{{ url_for('auth.logout') }}" class="btn btn-outline">Logout</a></li>
             {% else %}

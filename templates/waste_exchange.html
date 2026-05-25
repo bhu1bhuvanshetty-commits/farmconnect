@@ -1,0 +1,174 @@
+{% extends "base.html" %}
+
+{% block title %}Waste Produce Exchange{% endblock %}
+
+{% block content %}
+<div class="container mx-auto px-4 py-8">
+    
+    <div class="bg-gradient-to-r from-orange-50 to-amber-50 p-8 rounded-3xl shadow-sm border border-orange-100 mb-8 flex flex-col md:flex-row items-center justify-between">
+        <div>
+            <h2 class="text-3xl font-black text-gray-800 mb-2 flex items-center">
+                <i class="fa-solid fa-recycle text-orange-500 mr-3"></i> Waste Produce Exchange
+            </h2>
+            <p class="text-gray-600 max-w-2xl text-lg">
+                Find low-grade and waste vegetables within a <strong class="text-orange-600">12km radius</strong>. Perfect for biogas plants, cow farms, poultry feed, or composting. Help farmers reduce food waste!
+            </p>
+        </div>
+        <div class="mt-4 md:mt-0 text-center">
+            <div class="inline-block bg-white p-3 rounded-2xl shadow-sm">
+                <i class="fa-solid fa-location-dot text-2xl text-orange-500 mb-1"></i>
+                <div class="text-xs font-bold text-gray-500 uppercase tracking-widest" id="locationStatus">Locating you...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="flex flex-wrap gap-3 mb-8">
+        <button class="filter-btn active px-4 py-2 bg-orange-500 text-white font-bold rounded-full shadow-sm hover:-translate-y-1 transition" data-category="all">All</button>
+        <button class="filter-btn px-4 py-2 bg-white text-gray-700 font-bold rounded-full border border-gray-200 shadow-sm hover:border-orange-300 hover:text-orange-600 transition" data-category="cattle_feed">🐄 Cattle / Poultry Feed</button>
+        <button class="filter-btn px-4 py-2 bg-white text-gray-700 font-bold rounded-full border border-gray-200 shadow-sm hover:border-orange-300 hover:text-orange-600 transition" data-category="biogas">⚡ Biogas Material</button>
+        <button class="filter-btn px-4 py-2 bg-white text-gray-700 font-bold rounded-full border border-gray-200 shadow-sm hover:border-orange-300 hover:text-orange-600 transition" data-category="compost">🌱 Compost Waste</button>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loading" class="text-center py-16">
+        <i class="fa-solid fa-circle-notch fa-spin text-4xl text-orange-500 mb-3"></i>
+        <h3 class="text-xl font-bold text-gray-500">Searching for nearby waste produce...</h3>
+    </div>
+
+    <!-- Listings Grid -->
+    <div id="wasteListings" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 hidden">
+        <!-- Injected via JS -->
+    </div>
+    
+    <div id="noResults" class="hidden bg-white/50 backdrop-blur border border-dashed border-gray-300 rounded-3xl text-center py-16 mt-4">
+        <div class="w-24 h-24 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="fa-solid fa-leaf-heart text-4xl text-orange-500"></i>
+        </div>
+        <h3 class="text-xl font-bold text-gray-700">No waste listings found nearby.</h3>
+        <p class="text-gray-500 mt-2">Try expanding your search later.</p>
+    </div>
+
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    let allListings = [];
+    
+    // Fetch listings based on location
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(position => {
+            const lat = position.coords.latitude;
+            const lng = position.coords.longitude;
+            document.getElementById('locationStatus').innerText = "Location Found";
+            fetchListings(lat, lng);
+        }, error => {
+            console.log("Geolocation error:", error);
+            document.getElementById('locationStatus').innerText = "Location Disabled";
+            fetchListings(null, null); // fetch all if location is denied
+        });
+    } else {
+        fetchListings(null, null);
+    }
+    
+    function fetchListings(lat, lng) {
+        let url = '/buyer/api/waste-exchange';
+        if(lat && lng) url += `?lat=${lat}&lng=${lng}`;
+        
+        fetch(url)
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById('loading').style.display = 'none';
+                allListings = data;
+                renderListings(data);
+            });
+    }
+    
+    function renderListings(data) {
+        const container = document.getElementById('wasteListings');
+        const noResults = document.getElementById('noResults');
+        container.innerHTML = '';
+        
+        if(data.length === 0) {
+            container.classList.add('hidden');
+            noResults.classList.remove('hidden');
+            return;
+        }
+        
+        container.classList.remove('hidden');
+        noResults.classList.add('hidden');
+        
+        data.forEach(item => {
+            const isEmergency = item.emergency_pickup;
+            const bgClass = isEmergency ? 'border-red-400 bg-red-50' : 'border-gray-100 bg-white';
+            const catNames = {
+                'cattle_feed': '🐄 Cattle Feed',
+                'biogas': '⚡ Biogas',
+                'compost': '🌱 Compost'
+            };
+            
+            const imageHtml = item.image_path 
+                ? `<img src="/static/${item.image_path}" class="w-full h-40 object-cover rounded-t-2xl">`
+                : `<div class="w-full h-40 bg-gray-200 rounded-t-2xl flex items-center justify-center text-gray-400"><i class="fa-solid fa-image text-3xl"></i></div>`;
+                
+            let emergencyBadge = '';
+            if(isEmergency) {
+                emergencyBadge = `<div class="absolute top-2 right-2 bg-red-500 text-white text-xs font-black px-2 py-1 rounded-md animate-pulse shadow-md"><i class="fa-solid fa-truck-fast mr-1"></i> SAME DAY PICKUP</div>`;
+            }
+            
+            const card = `
+            <div class="rounded-2xl shadow-sm border ${bgClass} relative flex flex-col h-full hover:shadow-xl transition-all duration-300">
+                ${imageHtml}
+                ${emergencyBadge}
+                
+                <div class="absolute top-2 left-2 bg-white/90 backdrop-blur-sm px-2 py-1 rounded-md shadow-sm border border-gray-200">
+                    <span class="text-xs font-black text-orange-600">${item.distance} km away</span>
+                </div>
+                
+                <div class="p-5 flex flex-col flex-grow">
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="text-xl font-bold text-gray-800">${item.name}</h4>
+                        <div class="text-2xl font-black text-green-600">₹${item.price.toFixed(2)}<span class="text-xs text-gray-500">/kg</span></div>
+                    </div>
+                    
+                    <div class="inline-block bg-orange-100 text-orange-800 text-xs font-bold px-2 py-1 rounded-md mb-3 self-start">
+                        ${catNames[item.waste_category] || 'Other Waste'}
+                    </div>
+                    
+                    <div class="space-y-1 text-sm text-gray-600 flex-grow mb-4">
+                        <div><i class="fa-solid fa-weight-scale w-5 text-gray-400"></i> ${item.quantity} Available</div>
+                        <div><i class="fa-solid fa-user w-5 text-gray-400"></i> ${item.farmer_name}</div>
+                        <div><i class="fa-solid fa-location-dot w-5 text-gray-400"></i> ${item.location}</div>
+                    </div>
+                    
+                    <a href="tel:${item.contact_number}" class="mt-auto w-full text-center bg-green-500 hover:bg-green-600 text-white font-bold py-2 rounded-xl transition shadow">
+                        <i class="fa-solid fa-phone mr-2"></i> Contact Farmer
+                    </a>
+                </div>
+            </div>`;
+            container.innerHTML += card;
+        });
+    }
+    
+    // Filtering logic
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            document.querySelectorAll('.filter-btn').forEach(b => {
+                b.classList.remove('bg-orange-500', 'text-white');
+                b.classList.add('bg-white', 'text-gray-700', 'border-gray-200');
+            });
+            e.target.classList.remove('bg-white', 'text-gray-700', 'border-gray-200');
+            e.target.classList.add('bg-orange-500', 'text-white');
+            
+            const cat = e.target.dataset.category;
+            if(cat === 'all') {
+                renderListings(allListings);
+            } else {
+                const filtered = allListings.filter(item => item.waste_category === cat);
+                renderListings(filtered);
+            }
+        });
+    });
+});
+</script>
+{% endblock %}

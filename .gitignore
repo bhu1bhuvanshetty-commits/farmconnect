@@ -7,3 +7,5 @@ farmconnect.db
 static/uploads/
 cloudflared.exe
 farmconnect.zip
+
+.vercel
